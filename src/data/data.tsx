@@ -127,7 +127,7 @@ export const portfolioItems: PortfolioItem[] = [
     description: 'Esplora utenti e repository GitHub, con FastAPI e JavaScript.',
     url: 'https://octomind.netlify.app/',
     image: octomindImage,
-    imageClass: 'object-cover object-[50%_44%]',
+    imageClass: 'object-cover object-center',
   },
   {
     title: 'Morra Cinese',
