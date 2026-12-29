@@ -1,0 +1,32 @@
+# dipendenze
+/node_modules
+.yarn
+
+# build
+/.next/
+/out/
+/build
+/next-env.d.ts
+*.tsbuildinfo
+
+# deploy
+.netlify
+.vercel
+
+# variabili d'ambiente
+.env*
+!.env.example
+
+# varie
+.DS_Store
+*.pem
+*.zip
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# note locali
+.claude
+
+# generato da next dev
+/AGENTS.md

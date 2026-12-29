@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    /* Chrome, Safari and Opera */
+    display: none;
+  }
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+/* Layout "app shell": la pagina non scrolla mai, scorre solo il pannello delle tab */
+html,
+body {
+  overflow: hidden;
+  height: 100%;
+}
+
+body {
+  position: relative;
+  width: 100%;
+  color: #e6edf3; /* code-white */
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Ubuntu,
+    'Helvetica Neue',
+    sans-serif;
+  background-color: #0d1117; /* ide-bg-900 */
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Effetto "typing" (titolo Contact): la larghezza cresce di 1ch per carattere.
+   Richiede font monospace e la CSS var --typing-chars sull'elemento. */
+.typing-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: calc(var(--typing-chars) * 1ch);
+  animation: typing-in 1.4s steps(var(--typing-chars)) 0.2s both;
+}
+
+@keyframes typing-in {
+  from {
+    width: 0;
+  }
+}
+
+/* Accessibilità: niente animazioni decorative se l'utente le riduce */
+@media (prefers-reduced-motion: reduce) {
+  .typing-text,
+  .animate-blink {
+    animation: none;
+  }
+}
+
+/* Scrollbar stile IDE */
+/* Webkit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #30363d; /* ide-bg-600 */
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f58; /* ide-bg-500 */
+}
+
+/* Firefox (e Chrome 121+, che con queste proprietà ignora ::-webkit-scrollbar) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #30363d transparent;
+}
+
+/* Fade-in del pannello a ogni cambio tab (il wrapper ha key={activeTab}).
+   Niente `forwards`: a fine animazione il transform deve sparire, altrimenti
+   gli elementi `position: fixed` interni (es. lightbox certificati) si ancorano al wrapper. */
+.tab-content {
+  animation: tabFadeIn 200ms ease;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-content {
+    animation: none;
+  }
+}
