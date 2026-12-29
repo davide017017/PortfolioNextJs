@@ -127,21 +127,21 @@ export const portfolioItems: PortfolioItem[] = [
     description: 'Esplora utenti e repository GitHub, con FastAPI e JavaScript.',
     url: 'https://octomind.netlify.app/',
     image: octomindImage,
-    imageClass: 'object-cover object-[50%_37%]',
+    imageClass: 'object-cover object-[50%_44%]',
   },
   {
     title: 'Morra Cinese',
     description: 'Carta, pietra o forbici contro il computer, in Next.js.',
     url: 'https://morra-cinese-davide017017.netlify.app/',
     image: morraCineseImage,
-    imageClass: 'origin-top scale-110 object-cover object-top',
+    imageClass: 'object-cover object-center',
   },
   {
     title: 'ToDo-App',
     description: 'Liste di attività salvate nel browser, in React.',
     url: 'https://todo-app-davide-martinco.netlify.app/',
     image: todoAppImage,
-    imageClass: 'origin-[42%_50%] scale-[2] object-cover object-[50%_67%]',
+    imageClass: 'object-cover object-center',
   },
 ];
 
