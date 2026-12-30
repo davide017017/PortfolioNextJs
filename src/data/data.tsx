@@ -113,14 +113,14 @@ export const portfolioItems: PortfolioItem[] = [
     description: 'Finanze personali, con backend Laravel e frontend Next.js.',
     url: 'https://synapsy-dev.vercel.app/',
     image: synapsyImage,
-    imageClass: 'object-contain p-2',
+    imageClass: 'object-cover object-center',
   },
   {
     title: 'VistoDa',
     description: 'Archivio di film e serie TV, con FastAPI e PostgreSQL.',
     url: 'https://vistoda.netlify.app/',
     image: vistodaImage,
-    imageClass: 'object-contain',
+    imageClass: 'object-cover object-center',
   },
   {
     title: 'OctoMind',
