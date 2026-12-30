@@ -106,7 +106,7 @@ export const portfolioItems: PortfolioItem[] = [
     description: 'Finanze personali.',
     stack: [
       { group: 'frontend', technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind'] },
-      { group: 'backend', technologies: ['PHP', 'Laravel', 'MySQL'] },
+      { group: 'backend', technologies: ['PHP', 'Laravel', 'PostgreSQL'] },
       { group: 'mobile', technologies: ['React Native', 'Expo'] },
     ],
     url: 'https://synapsy-dev.vercel.app/',
