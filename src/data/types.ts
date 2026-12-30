@@ -13,14 +13,13 @@ export interface Hero {
   name: string;
   subtitle?: string;
   tagline?: string; // una riga breve (es. stack principale)
-  actions: HeroActionItem[];
+  cvLinks: HeroLink[];
+  contact: HeroLink;
 }
 
-interface HeroActionItem {
+export interface HeroLink {
   href: string;
   text: string;
-  primary?: boolean;
-  Icon?: ForwardRefExoticComponent<Omit<SVGProps<SVGSVGElement>, 'ref'>>;
 }
 
 // About
@@ -48,7 +47,10 @@ export interface Skills {
 export interface PortfolioItem {
   title: string;
   description: string;
+  technologies: string[];
   url: string;
+  /** Repository pubblico; se manca, la card non mostra "Codice" */
+  codeUrl?: string;
   image: string | StaticImageData;
   /** Classi Tailwind per l'inquadratura (fit, posizione, zoom) */
   imageClass: string;

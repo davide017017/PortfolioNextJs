@@ -1,8 +1,6 @@
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import {
   AcademicCapIcon,
-  ArrowDownTrayIcon,
-  CodeBracketSquareIcon,
   DevicePhoneMobileIcon,
   EnvelopeIcon,
   GlobeEuropeAfricaIcon,
@@ -45,11 +43,11 @@ export const heroData: Hero = {
   name: `Davide Martinico`,
   subtitle: 'Full-Stack Developer',
   tagline: 'PHP · MySQL · React · Next.js · TypeScript',
-  actions: [
-    { href: '/cv-dark.pdf', text: 'CV Modalità Scura', primary: true, Icon: ArrowDownTrayIcon },
-    { href: '/cv-light.pdf', text: 'CV Modalità Chiara', primary: true, Icon: ArrowDownTrayIcon },
-    { href: `#${SectionId.Contact}`, text: 'Scrivimi', primary: false },
+  cvLinks: [
+    { href: '/cv-dark.pdf', text: 'Versione scura' },
+    { href: '/cv-light.pdf', text: 'Versione chiara' },
   ],
+  contact: { href: `#${SectionId.Contact}`, text: 'Scrivimi' },
 };
 
 // About section
@@ -91,11 +89,6 @@ export const aboutData: About = {
       Icon: AcademicCapIcon,
     },
     { label: 'Studi', text: 'Diploma - Tecnico dei Sistemi Energetici', Icon: AcademicCapIcon },
-    {
-      label: 'Skills',
-      text: 'HTML, CSS, JavaScript, TypeScript, Blade, React, Next.js, Tailwind CSS, PHP, Laravel, Python, FastAPI, MySQL, PostgreSQL, Node.js, Git, Docker',
-      Icon: CodeBracketSquareIcon,
-    },
     { label: 'Lingue', text: 'Italiano (madrelingua), Inglese (B2)', Icon: GlobeEuropeAfricaIcon },
     {
       label: 'Interessi',
@@ -110,36 +103,46 @@ export const aboutData: About = {
 export const portfolioItems: PortfolioItem[] = [
   {
     title: 'Synapsy',
-    description: 'Finanze personali, con backend Laravel e frontend Next.js.',
+    description: 'Finanze personali.',
+    technologies: ['Laravel', 'Next.js'],
     url: 'https://synapsy-dev.vercel.app/',
+    codeUrl: 'https://github.com/davide017017/Synapsy',
     image: synapsyImage,
     imageClass: 'object-cover object-center',
   },
   {
     title: 'VistoDa',
-    description: 'Archivio di film e serie TV, con FastAPI e PostgreSQL.',
+    description: 'Archivio di film e serie TV.',
+    technologies: ['FastAPI', 'PostgreSQL'],
     url: 'https://vistoda.netlify.app/',
+    codeUrl: 'https://github.com/davide017017/VistoDa',
     image: vistodaImage,
     imageClass: 'object-cover object-center',
   },
   {
     title: 'OctoMind',
-    description: 'Esplora utenti e repository GitHub, con FastAPI e JavaScript.',
+    description: 'Esplora utenti e repository GitHub.',
+    technologies: ['FastAPI', 'JavaScript'],
     url: 'https://octomind.netlify.app/',
+    codeUrl: 'https://github.com/davide017017/OctoMind',
     image: octomindImage,
     imageClass: 'object-cover object-center',
   },
   {
     title: 'Morra Cinese',
-    description: 'Carta, pietra o forbici contro il computer, in Next.js.',
+    description: 'Carta, pietra o forbici contro il computer.',
+    technologies: ['Next.js'],
     url: 'https://morra-cinese-davide017017.netlify.app/',
+    codeUrl: 'https://github.com/davide017017/Morra-Cinese',
     image: morraCineseImage,
     imageClass: 'object-cover object-center',
   },
   {
     title: 'ToDo-App',
-    description: 'Liste di attività salvate nel browser, in React.',
+    description: 'Liste di attività salvate nel browser.',
+    technologies: ['React'],
     url: 'https://todo-app-davide-martinco.netlify.app/',
+    codeUrl: 'https://github.com/davide017017/ToDo-App',
     image: todoAppImage,
     imageClass: 'object-cover object-center',
   },

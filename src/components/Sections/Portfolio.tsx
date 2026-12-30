@@ -1,7 +1,6 @@
-import { ArrowTopRightOnSquareIcon } from '@heroicons/react/24/outline';
+import { ArrowTopRightOnSquareIcon, CodeBracketIcon } from '@heroicons/react/24/outline';
 import classNames from 'classnames';
 import Image from 'next/image';
-import Link from 'next/link';
 import { FC, memo, useEffect, useState } from 'react';
 
 import Section from '@/components/Layout/Section';
@@ -11,95 +10,143 @@ import { useTilt } from '@/utils/useTilt';
 
 type Glow = 'mint' | 'peach';
 
-const glowStyles: Record<Glow, { card: string; halo: string; cta: string }> = {
+const glowStyles: Record<Glow, { card: string; halo: string; cta: string; ring: string }> = {
   mint: {
-    card: 'hover:border-mint-400/50 hover:shadow-[0_0_36px_-8px_rgba(168,216,185,0.5)] focus-visible:ring-mint-400',
+    card: 'hover:border-mint-400/50 hover:shadow-[0_0_36px_-8px_rgba(168,216,185,0.5)]',
     halo: 'bg-[radial-gradient(80%_60%_at_50%_0%,rgba(168,216,185,0.18),transparent_70%)]',
-    cta: 'border-mint-400/50 text-mint-300',
+    cta: 'border-mint-400/50 text-mint-300 hover:bg-mint-400 hover:text-ide-bg-900',
+    ring: 'focus-visible:ring-mint-400',
   },
   peach: {
-    card: 'hover:border-peach-400/50 hover:shadow-[0_0_36px_-8px_rgba(244,184,160,0.5)] focus-visible:ring-peach-400',
+    card: 'hover:border-peach-400/50 hover:shadow-[0_0_36px_-8px_rgba(244,184,160,0.5)]',
     halo: 'bg-[radial-gradient(80%_60%_at_50%_0%,rgba(244,184,160,0.18),transparent_70%)]',
-    cta: 'border-peach-400/50 text-peach-300',
+    cta: 'border-peach-400/50 text-peach-300 hover:bg-peach-400 hover:text-ide-bg-900',
+    ring: 'focus-visible:ring-peach-400',
   },
 };
 
-const PortfolioCard: FC<{ item: PortfolioItem; glow: Glow }> = memo(({ item, glow }) => {
-  const tiltRef = useTilt<HTMLAnchorElement>();
-  const styles = glowStyles[glow];
+// Le anteprime sono 1200×630 (circa 2:1): stessa proporzione, così si vedono intere
+const imageBoxClass = 'relative aspect-[40/21] w-full shrink-0 border-b border-ide-bg-600';
 
-  return (
-    <Link
-      aria-label={`Apri progetto: ${item.title}`}
-      className={classNames(
-        'group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ide-bg-600 bg-ide-bg-800',
-        'transition-[border-color,box-shadow] duration-300',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-ide-bg-900',
-        styles.card,
-      )}
-      href={item.url}
-      ref={tiltRef}
-      rel="noopener noreferrer"
-      target="_blank"
-    >
-      {/* Alone pastello in hover */}
-      <span
-        aria-hidden="true"
+const linkClass =
+  'flex min-h-[40px] grow items-center justify-center gap-1.5 whitespace-nowrap rounded border px-2 font-mono text-xs transition-colors focus:outline-none focus-visible:ring-2';
+
+const PortfolioCard: FC<{ item: PortfolioItem; glow: Glow; eager: boolean }> = memo(
+  ({ item, glow, eager }) => {
+    const tiltRef = useTilt<HTMLElement>();
+    const styles = glowStyles[glow];
+
+    return (
+      <article
         className={classNames(
-          'pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100',
-          styles.halo,
+          'group relative flex h-full flex-col overflow-hidden rounded-2xl border border-ide-bg-600 bg-ide-bg-800',
+          'transition-[border-color,box-shadow] duration-300',
+          styles.card,
         )}
-      />
+        ref={tiltRef}
+      >
+        {/* Alone pastello in hover */}
+        <span
+          aria-hidden="true"
+          className={classNames(
+            'pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100',
+            styles.halo,
+          )}
+        />
 
-      <div className="relative h-32 w-full shrink-0 overflow-hidden border-b border-ide-bg-600 bg-ide-bg-900 xl:h-28 2xl:h-40">
-        <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.03]">
-          <Image
-            alt={`Anteprima di ${item.title}`}
-            className={item.imageClass}
-            fill
-            sizes="(min-width: 1280px) 25vw, (min-width: 768px) 40vw, 100vw"
-            src={item.image}
-          />
-        </div>
+        {/* Immagine e titolo aprono il sito */}
+        <a
+          aria-label={`${item.title}: apri il sito`}
+          className={classNames(
+            'block rounded-t-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-inset',
+            styles.ring,
+          )}
+          href={item.url}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <div className={classNames(imageBoxClass, 'overflow-hidden bg-ide-bg-900')}>
+            <Image
+              alt={`Anteprima di ${item.title}`}
+              className={classNames(
+                item.imageClass,
+                'transition-transform duration-500 group-hover:scale-[1.03]',
+              )}
+              fill
+              loading={eager ? 'eager' : 'lazy'}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              src={item.image}
+            />
+          </div>
+          <h3 className="px-4 pt-3 text-base font-semibold text-code-white">{item.title}</h3>
+        </a>
 
-        <div className="absolute inset-0 hidden flex-col justify-end bg-gradient-to-t from-ide-bg-900/90 via-ide-bg-900/30 to-transparent p-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:flex">
-          <span
-            className={classNames(
-              'w-fit rounded-md border bg-ide-bg-900/70 px-2 py-0.5 font-mono text-[13px] backdrop-blur-sm',
-              styles.cta,
+        <div className="flex flex-1 flex-col px-4 pb-4 pt-1">
+          <p className="text-sm leading-snug text-code-white-muted">{item.description}</p>
+
+          <ul aria-label="Tecnologie" className="mb-4 mt-3 flex flex-wrap gap-1.5">
+            {item.technologies.map(technology => (
+              <li
+                className="rounded border border-ide-bg-600 bg-ide-bg-700 px-2 py-0.5 font-mono text-xs text-lavender-300"
+                key={technology}
+              >
+                {technology}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-auto flex gap-2">
+            <a
+              aria-label={`Apri il sito di ${item.title}`}
+              className={classNames(linkClass, styles.cta, styles.ring)}
+              href={item.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Apri il sito
+              <ArrowTopRightOnSquareIcon aria-hidden="true" className="h-3.5 w-3.5" />
+            </a>
+            {item.codeUrl && (
+              <a
+                aria-label={`Codice di ${item.title}`}
+                className={classNames(
+                  linkClass,
+                  'border-ide-bg-500 text-code-white-muted hover:bg-ide-bg-700 hover:text-code-white',
+                  styles.ring,
+                )}
+                href={item.codeUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Codice
+                <CodeBracketIcon aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
             )}
-          >
-            vai_al_progetto
-          </span>
+          </div>
         </div>
-      </div>
-
-      <div className="flex flex-1 flex-col px-3 py-2.5">
-        <h3 className="flex items-center justify-between gap-2 text-sm font-semibold text-code-white 2xl:text-base">
-          {item.title}
-          <ArrowTopRightOnSquareIcon
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0 text-code-white-muted"
-          />
-        </h3>
-        <p className="mt-1 text-[13px] leading-snug text-code-white-muted 2xl:text-sm">
-          {item.description}
-        </p>
-      </div>
-    </Link>
-  );
-});
+      </article>
+    );
+  },
+);
 PortfolioCard.displayName = 'PortfolioCard';
 
-const gridClass =
-  'grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 2xl:gap-4';
+// lg+: 6 colonne con card da 2, così due card rimaste nell'ultima riga si possono centrare
+const gridClass = 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6';
+const itemClass = 'lg:col-span-2 lg:[&:nth-child(3n+1):nth-last-child(2)]:col-start-2';
 
 const SkeletonCard: FC = memo(() => (
-  <li className="animate-pulse overflow-hidden rounded-2xl border border-ide-bg-600 bg-ide-bg-800">
-    <div className="h-32 bg-ide-bg-700 xl:h-28 2xl:h-40" />
-    <div className="px-3 py-2.5">
-      <div className="h-5 w-2/3 rounded bg-ide-bg-600" />
-      <div className="mt-2 h-12 rounded bg-ide-bg-700" />
+  <li
+    className={classNames(
+      itemClass,
+      'animate-pulse overflow-hidden rounded-2xl border border-ide-bg-600 bg-ide-bg-800',
+    )}
+  >
+    <div className={classNames(imageBoxClass, 'bg-ide-bg-700')} />
+    <div className="px-4 pb-4 pt-3">
+      <div className="h-6 w-1/2 rounded bg-ide-bg-600" />
+      <div className="mt-1 h-5 rounded bg-ide-bg-700" />
+      <div className="mb-4 mt-3 h-[22px] w-2/3 rounded bg-ide-bg-700" />
+      <div className="h-10 rounded bg-ide-bg-700" />
     </div>
   </li>
 ));
@@ -114,8 +161,8 @@ const Portfolio: FC = memo(() => {
       <ul aria-busy={!ready} className={gridClass}>
         {portfolioItems.map((item, i) =>
           ready ? (
-            <li key={item.url}>
-              <PortfolioCard glow={i % 2 === 0 ? 'mint' : 'peach'} item={item} />
+            <li className={itemClass} key={item.url}>
+              <PortfolioCard eager={i < 3} glow={i % 2 === 0 ? 'mint' : 'peach'} item={item} />
             </li>
           ) : (
             <SkeletonCard key={item.url} />

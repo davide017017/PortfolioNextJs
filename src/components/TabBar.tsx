@@ -69,7 +69,7 @@ const TabBar: FC<TabBarProps> = memo(({ activeTab, setActiveTab }) => {
     return () => cancelAnimationFrame(raf);
   }, [slider, animate]);
 
-  // Porta in vista la tab attiva quando la barra orizzontale scorre (mobile)
+  // Porta in vista la tab attiva quando la sidebar verticale scorre (finestre basse)
   useEffect(() => {
     const index = tabs.findIndex(tab => tab.id === activeTab);
     buttonRefs.current[index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
@@ -98,7 +98,7 @@ const TabBar: FC<TabBarProps> = memo(({ activeTab, setActiveTab }) => {
     <nav className="relative z-40 shrink-0 border-b border-ide-bg-600 bg-ide-bg-800 lg:w-[180px] lg:border-b-0 lg:border-r">
       <div
         aria-label="Sezioni del portfolio"
-        className="no-scrollbar relative mx-auto flex h-full max-w-screen-lg items-stretch overflow-x-auto whitespace-nowrap px-2 lg:mx-0 lg:max-w-none lg:flex-col lg:justify-start lg:overflow-x-visible lg:overflow-y-auto lg:px-0 lg:py-2"
+        className="no-scrollbar relative mx-auto flex h-full max-w-screen-lg items-stretch whitespace-nowrap sm:px-2 lg:mx-0 lg:max-w-none lg:flex-col lg:justify-start lg:overflow-x-visible lg:overflow-y-auto lg:px-0 lg:py-2"
         onKeyDown={onKeyDown}
         ref={listRef}
         role="tablist"
@@ -125,9 +125,10 @@ const TabBar: FC<TabBarProps> = memo(({ activeTab, setActiveTab }) => {
               className={classNames(
                 // icona sopra, label sotto, centrati
                 // sopra lo slider; l'indicatore della tab attiva è solo sullo slider
-                'relative z-10 flex min-w-[64px] flex-1 shrink-0 flex-col items-center justify-center gap-1 px-3 py-3 font-mono text-sm transition-colors duration-200',
+                'relative z-10 flex min-w-0 flex-1 flex-col items-center justify-center gap-1 py-2 font-mono text-[11px] leading-4 tracking-tight transition-colors duration-200',
+                'sm:px-3 sm:py-3 sm:text-sm sm:tracking-normal',
                 // lg+: tab impilate
-                'lg:w-full lg:flex-none lg:py-4',
+                'lg:w-full lg:flex-none lg:shrink-0 lg:py-4',
                 'focus:outline-none focus-visible:bg-ide-bg-700/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-mint-400',
                 active ? 'text-mint-400' : 'text-code-white-muted hover:text-mint-400/60',
               )}
@@ -142,7 +143,7 @@ const TabBar: FC<TabBarProps> = memo(({ activeTab, setActiveTab }) => {
               type="button"
             >
               <Icon aria-hidden="true" className="h-5 w-5 shrink-0" />
-              <span className="hidden sm:block">{label}</span>
+              <span>{label}</span>
             </button>
           );
         })}
