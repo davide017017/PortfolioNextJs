@@ -107,7 +107,7 @@ export const portfolioItems: PortfolioItem[] = [
     stack: [
       { group: 'frontend', technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind'] },
       { group: 'backend', technologies: ['PHP', 'Laravel', 'PostgreSQL'] },
-      { group: 'mobile', technologies: ['React Native', 'Expo'] },
+      { group: 'mobile', technologies: ['PWA', 'React Native', 'Expo'] },
     ],
     url: 'https://synapsy-dev.vercel.app/',
     codeUrl: 'https://github.com/davide017017/Synapsy',
@@ -120,6 +120,7 @@ export const portfolioItems: PortfolioItem[] = [
     stack: [
       { group: 'frontend', technologies: ['JavaScript', 'Bootstrap'] },
       { group: 'backend', technologies: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL'] },
+      { group: 'mobile', technologies: ['PWA'] },
     ],
     url: 'https://vistoda.netlify.app/',
     codeUrl: 'https://github.com/davide017017/VistoDa',
