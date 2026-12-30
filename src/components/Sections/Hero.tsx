@@ -97,7 +97,7 @@ CvMenu.displayName = 'CvMenu';
 
 /**
  * Hero compatta a tutta larghezza (~15vh su md+):
- * - sinistra: nome · sottotitolo + tagline (una riga)
+ * - sinistra: nome · sottotitolo + tagline (una riga; su mobile può andare a capo)
  * - destra: social (solo icone) sopra i pulsanti CV e contatto
  * Su mobile: identità sopra, poi i due pulsanti e i social sulla stessa riga.
  */
@@ -134,7 +134,7 @@ const Hero: FC = memo(() => {
             </div>
 
             {tagline && (
-              <p className="mt-1 truncate font-mono text-[11px] text-code-white-muted min-[360px]:text-xs sm:text-sm">
+              <p className="mt-1 font-mono text-xs text-code-white-muted sm:text-sm md:whitespace-nowrap">
                 {tagline}
               </p>
             )}

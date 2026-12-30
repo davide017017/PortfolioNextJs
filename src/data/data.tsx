@@ -42,7 +42,7 @@ export type SectionId = (typeof SectionId)[keyof typeof SectionId];
 export const heroData: Hero = {
   name: `Davide Martinico`,
   subtitle: 'Full-Stack Developer',
-  tagline: 'PHP · MySQL · React · Next.js · TypeScript',
+  tagline: "Applicazioni web complete, dal database all'interfaccia",
   cvLinks: [
     { href: '/cv-dark.pdf', text: 'Versione scura' },
     { href: '/cv-light.pdf', text: 'Versione chiara' },
