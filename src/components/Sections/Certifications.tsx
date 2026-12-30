@@ -11,40 +11,42 @@ import { useTilt } from '@/utils/useTilt';
 
 const total = certificationPdfs.length;
 
+// Sotto lg: riga compatta (miniatura a sinistra). lg+: card verticale
 const FeaturedCard: FC<{ cert: Certification }> = memo(({ cert }) => {
   const tiltRef = useTilt<HTMLDivElement>();
 
   return (
     <div
-      className="group mx-auto flex h-full w-full max-w-sm flex-col items-center rounded-2xl border border-ide-bg-600 bg-ide-bg-800 p-3 text-center transition-[border-color,box-shadow] duration-300 hover:border-lavender-400/50 hover:shadow-[0_0_32px_-8px_rgba(184,179,233,0.5)] sm:p-4 lg:max-w-none lg:p-6"
+      className="group flex h-full w-full flex-col items-center rounded-2xl border border-ide-bg-600 bg-ide-bg-800 p-3 transition-[border-color,box-shadow] duration-300 hover:border-lavender-400/50 hover:shadow-[0_0_32px_-8px_rgba(184,179,233,0.5)] lg:p-6 lg:text-center"
       ref={tiltRef}
     >
       <a
-        className="flex w-full flex-col items-center rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-lavender-400"
+        className="flex w-full items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-lavender-400 lg:flex-col lg:gap-0"
         href={encodePath(cert.pdfUrl)}
         rel="noopener noreferrer"
         target="_blank"
       >
-        <div className="w-full overflow-hidden rounded-lg border border-ide-bg-600 bg-ide-bg-900">
+        <div className="w-24 shrink-0 overflow-hidden rounded-lg border border-ide-bg-600 bg-ide-bg-900 sm:w-32 lg:w-full">
           <Image
             alt=""
             className="h-auto w-full object-contain"
             height={247}
+            loading="eager"
             src={previewFromPdf(cert.pdfUrl)}
             width={320}
           />
         </div>
 
-        <span className="mt-4 text-sm font-semibold text-code-white sm:text-base">
-          {cert.title}
-        </span>
-        <span className="mt-1 font-mono text-xs text-code-white-muted">
-          {cert.issuer} • {formatDate(cert.date)}
-        </span>
+        <span className="flex min-w-0 flex-1 flex-col items-start lg:mt-4 lg:flex-none lg:items-center">
+          <span className="text-sm font-semibold text-code-white sm:text-base">{cert.title}</span>
+          <span className="mt-1 font-mono text-xs text-code-white-muted">
+            {cert.issuer} • {formatDate(cert.date)}
+          </span>
 
-        <span className="mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-lavender-300 opacity-70 transition-opacity group-hover:opacity-100">
-          apri_pdf
-          <ArrowTopRightOnSquareIcon aria-hidden="true" className="h-3.5 w-3.5" />
+          <span className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-xs text-lavender-300 opacity-70 transition-opacity group-hover:opacity-100 lg:mt-3">
+            apri_pdf
+            <ArrowTopRightOnSquareIcon aria-hidden="true" className="h-3.5 w-3.5" />
+          </span>
         </span>
       </a>
     </div>
@@ -105,7 +107,7 @@ const Certifications: FC = memo(() => {
 
   return (
     <Section sectionId={SectionId.Certifications} sectionTitle="certificazioni">
-      <ul className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-8">
+      <ul className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-8">
         {featuredCertifications.map(cert => (
           <li key={cert.pdfUrl}>
             <FeaturedCard cert={cert} />
