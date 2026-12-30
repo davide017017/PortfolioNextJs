@@ -155,7 +155,7 @@ const SkillCard: FC<{ skill: Skills; accent: Accent }> = memo(({ skill, accent }
       <a
         aria-label={`Vai alla documentazione di ${skill.name}`}
         className={classNames(
-          'flex h-full min-h-[80px] w-full flex-col items-center justify-center gap-1.5 rounded-xl border border-ide-bg-600 bg-ide-bg-800 transition-[border-color,box-shadow] duration-300 lg:min-h-[112px] lg:gap-2.5',
+          'flex min-h-[40px] w-full items-center gap-2 rounded-lg border border-ide-bg-600 bg-ide-bg-800 px-2 transition-[border-color,box-shadow] duration-300 xl:px-3',
           'focus:outline-none focus-visible:ring-2 focus-visible:ring-mint-400',
           accentClasses[accent].hover,
         )}
@@ -165,14 +165,11 @@ const SkillCard: FC<{ skill: Skills; accent: Accent }> = memo(({ skill, accent }
         target="_blank"
       >
         <span
-          className={classNames(
-            accentClasses[accent].icon,
-            '[&>svg]:h-6 [&>svg]:w-6 lg:[&>svg]:h-9 lg:[&>svg]:w-9',
-          )}
+          className={classNames(accentClasses[accent].icon, 'shrink-0 [&>svg]:h-5 [&>svg]:w-5')}
         >
           {skill.icon}
         </span>
-        <span className="font-mono text-[11px] text-code-white lg:text-sm">{skill.name}</span>
+        <span className="font-mono text-xs text-code-white xl:text-sm">{skill.name}</span>
       </a>
 
       <div className="pointer-events-none absolute left-1/2 top-full z-10 mt-1.5 hidden w-max max-w-[calc(100%+2rem)] -translate-x-1/2 text-center lg:block rounded border border-ide-bg-600 bg-ide-bg-900 px-2 py-1 font-mono text-xs text-code-white-muted opacity-0 shadow-md transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
@@ -184,11 +181,11 @@ const SkillCard: FC<{ skill: Skills; accent: Accent }> = memo(({ skill, accent }
 SkillCard.displayName = 'SkillCard';
 
 const Skills: FC = memo(() => {
-  const renderGroup = (title: string, items: Skills[], accent: Accent, columns: string) => (
-    <div className="flex flex-col rounded-2xl border border-ide-bg-600 bg-ide-bg-800/50 p-4 sm:p-5 lg:p-8">
+  const renderGroup = (title: string, items: Skills[], accent: Accent) => (
+    <div className="rounded-xl border border-ide-bg-600 bg-ide-bg-800/50 p-3">
       <h3
         className={classNames(
-          'mb-3 font-mono text-xs uppercase tracking-wider sm:text-sm lg:mb-6 lg:text-base',
+          'mb-2 font-mono text-xs uppercase tracking-wider',
           accentClasses[accent].heading,
         )}
       >
@@ -197,7 +194,7 @@ const Skills: FC = memo(() => {
         </span>
         {title}
       </h3>
-      <ul className={classNames('grid flex-1 auto-rows-fr gap-2 pb-6 sm:gap-3 lg:gap-4', columns)}>
+      <ul className="grid grid-cols-2 gap-1.5 xl:grid-cols-3">
         {items.map(skill => (
           <SkillCard accent={accent} key={skill.name} skill={skill} />
         ))}
@@ -206,11 +203,10 @@ const Skills: FC = memo(() => {
   );
 
   return (
-    <Section sectionId={SectionId.Skills} sectionTitle="competenze_tecniche">
-      <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-10 xl:grid-cols-2">
-        {/* Colonne scelte sul numero di voci (8 e 9): nessuna riga resta incompleta */}
-        {renderGroup('Frontend', frontend, 'mint', 'grid-cols-2 min-[380px]:grid-cols-4')}
-        {renderGroup('Backend & Dev Tools', backend, 'lavender', 'grid-cols-3')}
+    <Section compact sectionId={SectionId.Skills} sectionTitle="competenze_tecniche">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 lg:gap-4">
+        {renderGroup('Frontend', frontend, 'mint')}
+        {renderGroup('Backend & Dev Tools', backend, 'lavender')}
       </div>
     </Section>
   );

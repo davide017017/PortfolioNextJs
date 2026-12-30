@@ -44,10 +44,15 @@ export interface Skills {
 }
 
 // Portfolio
+export interface StackGroup {
+  group: 'frontend' | 'backend' | 'mobile';
+  technologies: string[];
+}
+
 export interface PortfolioItem {
   title: string;
   description: string;
-  technologies: string[];
+  stack: StackGroup[];
   url: string;
   /** Repository pubblico; se manca, la card non mostra "Codice" */
   codeUrl?: string;

@@ -104,7 +104,11 @@ export const portfolioItems: PortfolioItem[] = [
   {
     title: 'Synapsy',
     description: 'Finanze personali.',
-    technologies: ['Laravel', 'Next.js'],
+    stack: [
+      { group: 'frontend', technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind'] },
+      { group: 'backend', technologies: ['PHP', 'Laravel', 'MySQL'] },
+      { group: 'mobile', technologies: ['React Native', 'Expo'] },
+    ],
     url: 'https://synapsy-dev.vercel.app/',
     codeUrl: 'https://github.com/davide017017/Synapsy',
     image: synapsyImage,
@@ -113,7 +117,10 @@ export const portfolioItems: PortfolioItem[] = [
   {
     title: 'VistoDa',
     description: 'Archivio di film e serie TV.',
-    technologies: ['FastAPI', 'PostgreSQL'],
+    stack: [
+      { group: 'frontend', technologies: ['JavaScript', 'Bootstrap'] },
+      { group: 'backend', technologies: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL'] },
+    ],
     url: 'https://vistoda.netlify.app/',
     codeUrl: 'https://github.com/davide017017/VistoDa',
     image: vistodaImage,
@@ -122,7 +129,10 @@ export const portfolioItems: PortfolioItem[] = [
   {
     title: 'OctoMind',
     description: 'Esplora utenti e repository GitHub.',
-    technologies: ['FastAPI', 'JavaScript'],
+    stack: [
+      { group: 'frontend', technologies: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'] },
+      { group: 'backend', technologies: ['Python', 'FastAPI'] },
+    ],
     url: 'https://octomind.netlify.app/',
     codeUrl: 'https://github.com/davide017017/OctoMind',
     image: octomindImage,
@@ -131,7 +141,7 @@ export const portfolioItems: PortfolioItem[] = [
   {
     title: 'Morra Cinese',
     description: 'Carta, pietra o forbici contro il computer.',
-    technologies: ['Next.js'],
+    stack: [{ group: 'frontend', technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind'] }],
     url: 'https://morra-cinese-davide017017.netlify.app/',
     codeUrl: 'https://github.com/davide017017/Morra-Cinese',
     image: morraCineseImage,
@@ -140,7 +150,7 @@ export const portfolioItems: PortfolioItem[] = [
   {
     title: 'ToDo-App',
     description: 'Liste di attività salvate nel browser.',
-    technologies: ['React'],
+    stack: [{ group: 'frontend', technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind'] }],
     url: 'https://todo-app-davide-martinco.netlify.app/',
     codeUrl: 'https://github.com/davide017017/ToDo-App',
     image: todoAppImage,
