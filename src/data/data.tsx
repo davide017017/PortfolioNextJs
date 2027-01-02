@@ -241,6 +241,13 @@ export const courses: Course[] = [
     badgeUrl:
       '/assets/certifications/anthropic/claude-academy-badge-ai-fluency-framework-foundations.webp',
   },
+  {
+    title: 'Get Started with Codex',
+    issuer: 'OpenAI Academy',
+    date: '2027-01',
+    verifyUrl: 'https://oaiacademy.credential.net/def9282a-6ee3-4288-9812-cbe877931096',
+    badgeUrl: '/assets/certifications/openai/openai-academy-badge-get-started-with-codex.webp',
+  },
 ];
 
 // Certifications — altri attestati (PDF, per carosello/modal)

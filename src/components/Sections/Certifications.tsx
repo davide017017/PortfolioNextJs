@@ -128,7 +128,7 @@ const Certifications: FC = memo(() => {
           </span>
           corsi
         </h3>
-        <ul aria-label="Corsi" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+        <ul aria-label="Corsi" className="grid grid-cols-1 gap-3 lg:grid-cols-3 lg:gap-8">
           {courses.map(course => (
             <li
               className="flex items-center gap-3 rounded-xl border border-ide-bg-600 bg-ide-bg-800 p-3"
@@ -141,25 +141,30 @@ const Certifications: FC = memo(() => {
                 src={course.badgeUrl}
                 width={56}
               />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-code-white">{course.title}</span>
-                <span className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-code-white-muted">
-                  <span>{course.issuer}</span>
-                  <span className="rounded bg-mint-400/10 px-1.5 py-[2px] text-[10px] text-mint-300">
-                    {formatMonth(course.date)}
+              {/* Tra lg e 2xl le tre colonne sono strette: "Verifica" va sotto il testo */}
+              <div className="flex min-w-0 flex-1 items-center justify-between gap-3 lg:max-2xl:flex-col lg:max-2xl:items-start lg:max-2xl:gap-2">
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-code-white">
+                    {course.title}
+                  </span>
+                  <span className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-code-white-muted">
+                    <span>{course.issuer}</span>
+                    <span className="rounded bg-mint-400/10 px-1.5 py-[2px] text-[10px] text-mint-300">
+                      {formatMonth(course.date)}
+                    </span>
                   </span>
                 </span>
-              </span>
-              <a
-                aria-label={`Verifica ${course.title} (apre in una nuova scheda)`}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded font-mono text-xs text-lavender-300 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-lavender-400"
-                href={course.verifyUrl}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                Verifica
-                <ArrowTopRightOnSquareIcon aria-hidden="true" className="h-3.5 w-3.5" />
-              </a>
+                <a
+                  aria-label={`Verifica ${course.title} (apre in una nuova scheda)`}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded font-mono text-xs text-lavender-300 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-lavender-400"
+                  href={course.verifyUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Verifica
+                  <ArrowTopRightOnSquareIcon aria-hidden="true" className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </li>
           ))}
         </ul>
