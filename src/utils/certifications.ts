@@ -9,5 +9,14 @@ const dateFormat = new Intl.DateTimeFormat('it-IT', {
   timeZone: 'UTC',
 });
 
+const monthFormat = new Intl.DateTimeFormat('it-IT', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+/** '2027-01' → 'gennaio 2027' */
+export const formatMonth = (isoMonth: string) => monthFormat.format(new Date(isoMonth));
+
 /** '2025-07-15' → '15 luglio 2025' */
 export const formatDate = (isoDate: string) => dateFormat.format(new Date(isoDate));

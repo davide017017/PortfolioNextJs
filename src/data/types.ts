@@ -83,6 +83,18 @@ export interface Social {
   icon: IconDefinition;
 }
 
+// Corsi con badge di completamento (non certificazioni)
+export interface Course {
+  title: string;
+  issuer: string;
+  /** Anno e mese: 'AAAA-MM' */
+  date: string;
+  /** Pagina pubblica di verifica (non richiede l'accesso) */
+  verifyUrl: string;
+  /** Badge con sfondo trasparente, percorso in public/ */
+  badgeUrl: string;
+}
+
 // Certifications
 export interface Certification {
   title: string;

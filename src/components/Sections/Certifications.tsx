@@ -4,9 +4,15 @@ import { FC, KeyboardEvent, memo, useCallback, useRef, useState } from 'react';
 
 import CertificationDialog from '@/components/CertificationDialog';
 import Section from '@/components/Layout/Section';
-import { certificationPdfs, featuredCertifications, SectionId } from '@/data/data';
+import { certificationPdfs, courses, featuredCertifications, SectionId } from '@/data/data';
 import type { Certification } from '@/data/types';
-import { encodePath, formatDate, previewFromPdf, thumbFromPdf } from '@/utils/certifications';
+import {
+  encodePath,
+  formatDate,
+  formatMonth,
+  previewFromPdf,
+  thumbFromPdf,
+} from '@/utils/certifications';
 import { useTilt } from '@/utils/useTilt';
 
 const total = certificationPdfs.length;
@@ -17,7 +23,7 @@ const FeaturedCard: FC<{ cert: Certification }> = memo(({ cert }) => {
 
   return (
     <div
-      className="group flex h-full w-full flex-col items-center rounded-2xl border border-ide-bg-600 bg-ide-bg-800 p-3 transition-[border-color,box-shadow] duration-300 hover:border-lavender-400/50 hover:shadow-[0_0_32px_-8px_rgba(184,179,233,0.5)] lg:p-6 lg:text-center"
+      className="group flex h-full w-full flex-col items-center rounded-2xl border border-ide-bg-600 bg-ide-bg-800 p-3 transition-[border-color,box-shadow] duration-300 hover:border-lavender-400/50 hover:shadow-[0_0_32px_-8px_rgba(184,179,233,0.5)] lg:p-5 lg:text-center"
       ref={tiltRef}
     >
       <a
@@ -26,7 +32,7 @@ const FeaturedCard: FC<{ cert: Certification }> = memo(({ cert }) => {
         rel="noopener noreferrer"
         target="_blank"
       >
-        <div className="w-24 shrink-0 overflow-hidden rounded-lg border border-ide-bg-600 bg-ide-bg-900 sm:w-32 lg:w-full">
+        <div className="w-24 shrink-0 overflow-hidden rounded-lg border border-ide-bg-600 bg-ide-bg-900 sm:w-32 lg:w-64 lg:max-w-full">
           <Image
             alt=""
             className="h-auto w-full object-contain"
@@ -114,6 +120,50 @@ const Certifications: FC = memo(() => {
           </li>
         ))}
       </ul>
+
+      <div className="mt-6 lg:mt-8">
+        <h3 className="mb-3 font-mono text-sm text-lavender-300">
+          <span aria-hidden="true" className="text-code-white-dim">
+            {'// '}
+          </span>
+          corsi
+        </h3>
+        <ul aria-label="Corsi" className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          {courses.map(course => (
+            <li
+              className="flex items-center gap-3 rounded-xl border border-ide-bg-600 bg-ide-bg-800 p-3"
+              key={course.verifyUrl}
+            >
+              <Image
+                alt=""
+                className="h-14 w-14 shrink-0"
+                height={56}
+                src={course.badgeUrl}
+                width={56}
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold text-code-white">{course.title}</span>
+                <span className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-code-white-muted">
+                  <span>{course.issuer}</span>
+                  <span className="rounded bg-mint-400/10 px-1.5 py-[2px] text-[10px] text-mint-300">
+                    {formatMonth(course.date)}
+                  </span>
+                </span>
+              </span>
+              <a
+                aria-label={`Verifica ${course.title} (apre in una nuova scheda)`}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded font-mono text-xs text-lavender-300 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-lavender-400"
+                href={course.verifyUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Verifica
+                <ArrowTopRightOnSquareIcon aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="relative mt-6 lg:mt-12">
         <div className="mb-3 flex items-center justify-between">

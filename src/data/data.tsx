@@ -9,7 +9,15 @@ import {
 } from '@heroicons/react/24/outline';
 import React from 'react';
 
-import type { About, Certification, Hero, HomepageMeta, PortfolioItem, Social } from '@/data/types';
+import type {
+  About,
+  Certification,
+  Course,
+  Hero,
+  HomepageMeta,
+  PortfolioItem,
+  Social,
+} from '@/data/types';
 import morraCineseImage from '@/images/portfolio/Morra-Cinese-View.webp';
 import octomindImage from '@/images/portfolio/octomind.webp';
 import synapsyImage from '@/images/portfolio/synapsy.webp';
@@ -213,6 +221,25 @@ export const featuredCertifications: Certification[] = [
     issuer: 'TESI Automazione',
     date: '2026-04-03',
     pdfUrl: '/assets/certifications/ic-php.pdf',
+  },
+];
+
+// Corsi — badge di completamento, verificabili online
+export const courses: Course[] = [
+  {
+    title: 'Claude Code in Action',
+    issuer: 'Anthropic (Claude Academy)',
+    date: '2027-01',
+    verifyUrl: 'https://academy.claude.com/verify/81ccca37ec393d411d2b097804e411bb',
+    badgeUrl: '/assets/certifications/anthropic/claude-academy-badge-claude-code-in-action.webp',
+  },
+  {
+    title: 'AI Fluency: Framework & Foundations',
+    issuer: 'Anthropic (Claude Academy)',
+    date: '2027-01',
+    verifyUrl: 'https://academy.claude.com/verify/ae3f4a1f852170110b518db102ded6e1',
+    badgeUrl:
+      '/assets/certifications/anthropic/claude-academy-badge-ai-fluency-framework-foundations.webp',
   },
 ];
 
